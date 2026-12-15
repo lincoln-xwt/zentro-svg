@@ -114,6 +114,7 @@
                 return "https://duckduckgo.com/?q=" + encodeURIComponent(input);
               }
               function go(v) { var u = toUrl(v); if (u) frame.go(u); }
+              surl.addEventListener("focus", function () { surl.select(); });
               document.getElementById("sform").addEventListener("submit", function (e) {
                 e.preventDefault(); go(surl.value); surl.blur();
               });
