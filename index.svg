@@ -51,9 +51,12 @@
               var scramjet = new ScramjetController({
                 prefix: prefix,
                 files: {
-                  wasm: new URL("./scram/scramjet.wasm.wasm", base).href,
-                  all: new URL("./scram/scramjet.all.js", base).href,
-                  sync: new URL("./scram/scramjet.sync.js", base).href
+                  // Pathnames, not absolute URLs: the SW routes requests by
+                  // checking origin + files.wasm, so absolute URLs never match
+                  // and the JS-rewriter WASM fails to load in proxied pages.
+                  wasm: new URL("./scram/scramjet.wasm.wasm", base).pathname,
+                  all: new URL("./scram/scramjet.all.js", base).pathname,
+                  sync: new URL("./scram/scramjet.sync.js", base).pathname
                 }
               });
               await scramjet.init();
