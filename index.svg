@@ -50,6 +50,10 @@
               var ScramjetController = $scramjetLoadController().ScramjetController;
               var scramjet = new ScramjetController({
                 prefix: prefix,
+                // Let proxied pages use an (emulated) navigator.serviceWorker:
+                // Zentro's own proxy script creates a nested ScramjetController
+                // and crashes on init() when serviceWorker is deleted.
+                flags: { serviceworkers: true },
                 files: {
                   // Pathnames, not absolute URLs: the SW routes requests by
                   // checking origin + files.wasm, so absolute URLs never match
