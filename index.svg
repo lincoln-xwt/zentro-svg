@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
   <title>Zentro</title>
-  <!-- Zentro (https://zentrohub.online/) shown full-screen. Everything runs on the real site. -->
+  <!-- Zentro, proxied through Scramjet + WISP from inside this SVG.
+       Scramjet, its service worker, BareMux and libcurl all load from this
+       same CDN directory (relative URLs); the only external connection is
+       the WISP websocket. There is no direct iframe/link to the site domain:
+       the frame below is created by Scramjet and navigates through WISP.
+       NOTE: this only works when the SVG is loaded as a document (opened
+       directly, or via <iframe>/<object>). As an <img> browsers forbid
+       scripts and service workers, so nothing can run. -->
   <foreignObject width="100%" height="100%">
     <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
       <head>
@@ -10,18 +17,65 @@
         <style><![CDATA[
           html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#1e1e2e;color:#cdd6f4;font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
           iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#1e1e2e}
-          #f{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-          #f a{color:#cba6f7}
+          #f{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 16px}
         ]]></style>
       </head>
       <body>
-        <div id="f"><b>Zentro</b><a href="https://zentrohub.online/" target="_top">Open zentrohub.online</a></div>
-        <iframe src="https://zentrohub.online/" title="Zentro" allow="fullscreen; autoplay; clipboard-write; gamepad" allowfullscreen="true"></iframe>
+        <div id="f"><b>Zentro</b><span id="msg">Loading through the built-in proxy…</span></div>
+        <script src="./scram/scramjet.all.js"></script>
+        <script src="./baremux/index.js"></script>
         <script><![CDATA[
           // Keep the SVG the size of the window so the frame fills the screen.
           (function () {
             function fit() { var s = document.rootElement || document.documentElement; s.setAttribute("width", innerWidth); s.setAttribute("height", innerHeight); }
             addEventListener("resize", fit); fit();
+          })();
+
+          (async function () {
+            var msg = document.getElementById("msg");
+            function fail(e) {
+              if (msg) msg.textContent = "Couldn't start the built-in proxy: " + ((e && e.message) || e || "unknown error");
+            }
+            try {
+              if (!window.$scramjetLoadController) throw new Error("Scramjet failed to load");
+              if (!navigator.serviceWorker) throw new Error("service workers unavailable (needs HTTPS, a document context — not <img> — and no opaque-origin sandbox)");
+
+              // Everything (SW, Scramjet files, BareMux, libcurl) is resolved
+              // relative to this SVG's own directory on the CDN, so the SW
+              // scope covers the proxied frame on any branch/commit path.
+              var base = new URL(".", location.href);
+              var prefix = new URL("./scramjet/", base).pathname;
+
+              var ScramjetController = $scramjetLoadController().ScramjetController;
+              var scramjet = new ScramjetController({
+                prefix: prefix,
+                files: {
+                  wasm: new URL("./scram/scramjet.wasm.wasm", base).href,
+                  all: new URL("./scram/scramjet.all.js", base).href,
+                  sync: new URL("./scram/scramjet.sync.js", base).href
+                }
+              });
+              await scramjet.init();
+
+              await navigator.serviceWorker.register(new URL("./sw.js", base).href);
+
+              var connection = new BareMux.BareMuxConnection(new URL("./baremux/worker.js", base).href);
+              await connection.setTransport(
+                new URL("./libcurl-transport.mjs", base).href,
+                [{ wisp: "wss://zentrohub.online/wisp/" }]
+              );
+
+              var frame = scramjet.createFrame();
+              frame.frame.setAttribute("title", "Zentro");
+              frame.frame.setAttribute("allow", "fullscreen; autoplay; clipboard-write; gamepad");
+              frame.frame.setAttribute("allowfullscreen", "true");
+              document.body.appendChild(frame.frame);
+              var f = document.getElementById("f");
+              if (f) f.remove();
+              frame.go("https://zentrohub.online/");
+            } catch (e) {
+              fail(e);
+            }
           })();
         ]]></script>
       </body>
