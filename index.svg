@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
   <title>Zentro</title>
-  <!-- Zentro (https://zentrohub.online) shown full-screen. Everything runs on the real site. -->
+  <!-- Zentro (https://zentrohub.online/) shown full-screen. Everything runs on the real site. -->
   <foreignObject width="100%" height="100%">
     <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
       <head>
@@ -20,7 +20,6 @@
         <script><![CDATA[
           // Keep the SVG the size of the window so the frame fills the screen.
           (function () {
-            var r = document.documentElement.ownerSVGElement || document.querySelector("svg") || document.documentElement;
             function fit() { var s = document.rootElement || document.documentElement; s.setAttribute("width", innerWidth); s.setAttribute("height", innerHeight); }
             addEventListener("resize", fit); fit();
           })();
