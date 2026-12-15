@@ -16,11 +16,26 @@
         <title>Zentro</title>
         <style><![CDATA[
           html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#1e1e2e;color:#cdd6f4;font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
-          iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#1e1e2e}
+          body{display:flex;flex-direction:column}
+          #bar{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:6px 10px;background:#181825;border-bottom:1px solid #45475a}
+          #bar form{flex:1;display:flex;min-width:0}
+          #surl{flex:1;min-width:0;background:#313244;color:#cdd6f4;border:1px solid #45475a;border-radius:8px;padding:6px 10px;font:inherit}
+          #bar button{background:#313244;color:#cdd6f4;border:1px solid #45475a;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;white-space:nowrap}
+          #bar button:hover{background:#45475a}
+          #wrap{flex:1 1 auto;position:relative;min-height:0}
+          iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1e1e2e}
           #f{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 16px}
         ]]></style>
       </head>
       <body>
+        <div id="bar">
+          <button id="bhome" type="button">Home</button>
+          <button id="bback" type="button">Back</button>
+          <button id="bfwd" type="button">Fwd</button>
+          <button id="breload" type="button">Reload</button>
+          <form id="sform"><input id="surl" type="text" placeholder="Search the web or type a URL" spellcheck="false"/></form>
+          <button id="bfull" type="button">Full</button>
+        </div>
         <div id="f"><b>Zentro</b><span id="msg">Loading through the built-in proxy…</span></div>
         <div id="wrap"></div>
         <script src="./scram/scramjet.all.js"></script>
@@ -50,10 +65,6 @@
               var ScramjetController = $scramjetLoadController().ScramjetController;
               var scramjet = new ScramjetController({
                 prefix: prefix,
-                // Let proxied pages use an (emulated) navigator.serviceWorker:
-                // Zentro's own proxy script creates a nested ScramjetController
-                // and crashes on init() when serviceWorker is deleted.
-                flags: { serviceworkers: true },
                 files: {
                   // Pathnames, not absolute URLs: the SW routes requests by
                   // checking origin + files.wasm, so absolute URLs never match
@@ -84,6 +95,59 @@
               document.getElementById("wrap").appendChild(frame.frame);
               var f = document.getElementById("f");
               if (f) f.remove();
+
+              // This SVG is the browser: its bar (and Zentro's own search
+              // forms inside the frame, intercepted below) drive the one
+              // Scramjet frame, so every site loads through WISP on this
+              // origin. The site's nested proxy script can't run inside a
+              // Scramjet frame (no navigator.serviceWorker there), so its
+              // Go buttons are routed to frame.go() instead.
+              var surl = document.getElementById("surl");
+              function toUrl(input) {
+                input = (input || "").trim();
+                if (!input) return null;
+                try { return new URL(input).toString(); } catch (e) {}
+                try {
+                  var u = new URL("https://" + input);
+                  if (u.hostname.indexOf(".") > -1) return u.toString();
+                } catch (e) {}
+                return "https://duckduckgo.com/?q=" + encodeURIComponent(input);
+              }
+              function go(v) { var u = toUrl(v); if (u) frame.go(u); }
+              document.getElementById("sform").addEventListener("submit", function (e) {
+                e.preventDefault(); go(surl.value); surl.blur();
+              });
+              document.getElementById("bhome").addEventListener("click", function () { go("https://zentrohub.online/"); });
+              document.getElementById("bback").addEventListener("click", function () { try { frame.back(); } catch (e) {} });
+              document.getElementById("bfwd").addEventListener("click", function () { try { frame.forward(); } catch (e) {} });
+              document.getElementById("breload").addEventListener("click", function () { try { frame.reload(); } catch (e) {} });
+              document.getElementById("bfull").addEventListener("click", function () {
+                try {
+                  var p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+                  if (p && p.catch) p.catch(function () {});
+                } catch (e) {}
+              });
+              frame.addEventListener("urlchange", function (e) { if (e && e.url) surl.value = e.url; });
+
+              function hookFrameDoc() {
+                try {
+                  var d = frame.frame.contentDocument;
+                  if (!d || !d.getElementById("search")) return;
+                  d.addEventListener("submit", function (e) {
+                    var t = e.target;
+                    if (t && (t.id === "search" || t.id === "b-form")) {
+                      e.preventDefault(); e.stopPropagation();
+                      var inp = d.getElementById(t.id === "search" ? "address" : "b-url");
+                      if (inp) go(inp.value);
+                    }
+                  }, true);
+                  d.addEventListener("click", function (e) {
+                    var b = e.target && e.target.closest ? e.target.closest(".quick button") : null;
+                    if (b) { e.preventDefault(); e.stopPropagation(); go(b.dataset.url); }
+                  }, true);
+                } catch (e) {}
+              }
+              frame.frame.addEventListener("load", hookFrameDoc);
               frame.go("https://zentrohub.online/");
             } catch (e) {
               fail(e);
