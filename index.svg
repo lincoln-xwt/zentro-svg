@@ -66,7 +66,11 @@
                 [{ wisp: "wss://zentrohub.online/wisp/" }]
               );
 
-              var frame = scramjet.createFrame();
+              // In an SVG (XML) document createElement("iframe") would make an
+              // SVG-namespaced element that never loads; hand Scramjet a real
+              // XHTML iframe instead.
+              var el = document.createElementNS("http://www.w3.org/1999/xhtml", "iframe");
+              var frame = scramjet.createFrame(el);
               frame.frame.setAttribute("title", "Zentro");
               frame.frame.setAttribute("allow", "fullscreen; autoplay; clipboard-write; gamepad");
               frame.frame.setAttribute("allowfullscreen", "true");
