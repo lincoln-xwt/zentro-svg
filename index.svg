@@ -22,6 +22,7 @@
       </head>
       <body>
         <div id="f"><b>Zentro</b><span id="msg">Loading through the built-in proxy…</span></div>
+        <div id="wrap"></div>
         <script src="./scram/scramjet.all.js"></script>
         <script src="./baremux/index.js"></script>
         <script><![CDATA[
@@ -69,7 +70,7 @@
               frame.frame.setAttribute("title", "Zentro");
               frame.frame.setAttribute("allow", "fullscreen; autoplay; clipboard-write; gamepad");
               frame.frame.setAttribute("allowfullscreen", "true");
-              document.body.appendChild(frame.frame);
+              document.getElementById("wrap").appendChild(frame.frame);
               var f = document.getElementById("f");
               if (f) f.remove();
               frame.go("https://zentrohub.online/");
