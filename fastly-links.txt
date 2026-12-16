@@ -1,6 +1,6 @@
 # Branches (auto-updating)
-https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@main/index.svg
-https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@scramjet-test/index.svg
+https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@main/index.svg
+https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@scramjet-test/index.svg
 
 # Latest release (auto-updating on new tags)
-https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@latest/index.svg
+https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@latest/index.svg
