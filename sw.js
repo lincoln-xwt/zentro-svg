@@ -16,8 +16,25 @@ scramjet.dispatch = (client, message) => {
 	return Promise.resolve();
 };
 
+// Every SVG link (@main, @latest, tags, backups) shares the cdn.jsdelivr.net
+// origin, and Scramjet keeps ONE config in IndexedDB per origin. Opening a
+// different link overwrote it with that link's /…@ref/scramjet/ prefix, so this
+// worker cut URLs at the wrong place ("amjet/https://… cannot be parsed").
+// Always force the prefix and file paths back to this worker's own directory.
+// (Scramjet's global config is this same object, so fixing it in place works.)
+const ownBase = new URL("./", self.location.href).pathname;
+function pinConfig(cfg) {
+	if (!cfg) return;
+	cfg.prefix = ownBase + "scramjet/";
+	cfg.files = cfg.files || {};
+	cfg.files.wasm = ownBase + "scram/scramjet.wasm.wasm";
+	cfg.files.all = ownBase + "scram/scramjet.all.js";
+	cfg.files.sync = ownBase + "scram/scramjet.sync.js";
+}
+
 async function handleRequest(event) {
 	await scramjet.loadConfig();
+	pinConfig(scramjet.config);
 	if (scramjet.route(event)) {
 		return scramjet.fetch(event);
 	}
