@@ -1,14 +1,11 @@
-# Branches
+# Branches (auto-updating)
 https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@main/index.svg
 https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@scramjet-test/index.svg
 https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@backup-main-69fe763/index.svg
 
-# Versions
+# Versions (latest)
 https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@latest/index.svg
-https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.0/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.2/index.svg
 
-# Pinned commits
-https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@4ad05d28eaccffcb379c22002d3968b971614434/index.svg
-https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@27153a62ee42ae0857b4ca3c6b53b0acaf77b9b7/index.svg
-https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@69fe763e142ad5867fa81890a811df36a322f7de/index.svg
-https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@8899202dda837f2aa799e56de6c4ff1643515841/index.svg
+# Pinned latest commit
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@89747a354ba6b1e36e255f3d75bc34b4ace187a3/index.svg
