@@ -32,6 +32,21 @@ function pinConfig(cfg) {
 	cfg.files.sync = ownBase + "scram/scramjet.sync.js";
 }
 
+// A page can also hand the worker a config by message; Scramjet stores that
+// without updating its global copy. Drop it so the next request reloads the
+// config through loadConfig() (which does update the global) and pins it.
+self.addEventListener("message", (event) => {
+	if (event.data && event.data.scramjet$type === "loadConfig") {
+		pinConfig(event.data.config);
+		scramjet.config = undefined;
+	}
+});
+
+// Take over straight away when a fixed version is published, instead of
+// waiting until every open tab (Safari keeps many) has been closed.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+
 async function handleRequest(event) {
 	await scramjet.loadConfig();
 	pinConfig(scramjet.config);

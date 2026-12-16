@@ -77,7 +77,8 @@
               });
               await scramjet.init();
 
-              await navigator.serviceWorker.register(new URL("./sw.js", base).href);
+              var reg = await navigator.serviceWorker.register(new URL("./sw.js", base).href, { updateViaCache: "none" });
+              try { reg.update(); } catch (e) {}
 
               var connection = new BareMux.BareMuxConnection(new URL("./baremux/worker.js", base).href);
               var transportUrl = new URL("./libcurl-transport.mjs", base).href;
