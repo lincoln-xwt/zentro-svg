@@ -5,7 +5,7 @@ https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@backup-main-69fe763/index.
 
 # Versions (latest)
 https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@latest/index.svg
-https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.2/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.3/index.svg
 
 # Pinned latest commit
 https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@89747a354ba6b1e36e255f3d75bc34b4ace187a3/index.svg
