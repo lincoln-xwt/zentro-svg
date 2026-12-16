@@ -55,6 +55,7 @@
             try {
               if (!window.$scramjetLoadController) throw new Error("Scramjet failed to load");
               if (!navigator.serviceWorker) throw new Error("service workers unavailable (needs HTTPS, a document context — not <img> — and no opaque-origin sandbox)");
+              if (typeof SharedWorker === "undefined") throw new Error("SharedWorker unavailable in this browser (BareMux transport needs it)");
 
               // Everything (SW, Scramjet files, BareMux, libcurl) is resolved
               // relative to this SVG's own directory on the CDN, so the SW
@@ -133,7 +134,15 @@
               function hookFrameDoc() {
                 try {
                   var d = frame.frame.contentDocument;
-                  if (!d || !d.getElementById("search")) return;
+                  if (!d) return;
+                  // Scramjet error page (the WISP fetch failed in this
+                  // browser/context): fall back to a plain frame showing
+                  // the site instead of leaving the error on screen.
+                  if (d.getElementById("fetchedURL")) {
+                    frame.frame.setAttribute("src", "https://zentrohub.online/");
+                    return;
+                  }
+                  if (!d.getElementById("search")) return;
                   d.addEventListener("submit", function (e) {
                     var t = e.target;
                     if (t && (t.id === "search" || t.id === "b-form")) {
