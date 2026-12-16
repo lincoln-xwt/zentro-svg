@@ -36,7 +36,7 @@
           <form id="sform"><input id="surl" type="text" placeholder="Search the web or type a URL" spellcheck="false"/></form>
           <button id="bfull" type="button">Full</button>
         </div>
-        <div id="f"><b>Zentro</b><span id="msg">Loading through the built-in proxy…</span></div>
+        <div id="f"><b>Zentro</b><span id="msg">Loading through the built-in proxy… If this stays, open the link directly or embed it with an iframe (not img/object).</span></div>
         <div id="wrap"></div>
         <script src="./scram/scramjet.all.js"></script>
         <script src="./baremux/index.js"></script>
@@ -152,6 +152,20 @@
               frame.go("https://zentrohub.online/");
             } catch (e) {
               fail(e);
+              // Fallback for contexts where Scramjet can't run (e.g. SVG in
+              // an <object>, where service-worker registration is rejected):
+              // show the site in a plain fullscreen frame instead of an
+              // error screen. Direct/iframe contexts never reach this.
+              try {
+                var fb = document.createElementNS("http://www.w3.org/1999/xhtml", "iframe");
+                fb.setAttribute("src", "https://zentrohub.online/");
+                fb.setAttribute("title", "Zentro");
+                fb.setAttribute("allow", "fullscreen; autoplay; clipboard-write; gamepad");
+                fb.setAttribute("allowfullscreen", "true");
+                document.getElementById("wrap").appendChild(fb);
+                var ff = document.getElementById("f");
+                if (ff) ff.remove();
+              } catch (e2) {}
             }
           })();
         ]]></script>
