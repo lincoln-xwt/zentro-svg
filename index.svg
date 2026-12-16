@@ -80,10 +80,8 @@
               await navigator.serviceWorker.register(new URL("./sw.js", base).href);
 
               var connection = new BareMux.BareMuxConnection(new URL("./baremux/worker.js", base).href);
-              await connection.setTransport(
-                new URL("./libcurl-transport.mjs", base).href,
-                [{ wisp: "wss://zentrohub.online/wisp/" }]
-              );
+              var transportUrl = new URL("./libcurl-transport.mjs", base).href;
+              await connection.setTransport(transportUrl, [{ wisp: "wss://zentrohub.online/wisp/" }]);
 
               // In an SVG (XML) document createElement("iframe") would make an
               // SVG-namespaced element that never loads; hand Scramjet a real
@@ -104,6 +102,7 @@
               // Scramjet frame (no navigator.serviceWorker there), so its
               // Go buttons are routed to frame.go() instead.
               var surl = document.getElementById("surl");
+              var triedAltWisp = false;
               function toUrl(input) {
                 input = (input || "").trim();
                 if (!input) return null;
@@ -136,10 +135,19 @@
                   var d = frame.frame.contentDocument;
                   if (!d) return;
                   // Scramjet error page (the WISP fetch failed in this
-                  // browser/context): fall back to a plain frame showing
-                  // the site instead of leaving the error on screen.
+                  // browser/context — e.g. school networks that block
+                  // zentrohub.online or its websocket): retry once via a
+                  // public WISP server, then fall back to a plain frame
+                  // showing the site instead of leaving the error up.
                   if (d.getElementById("fetchedURL")) {
-                    frame.frame.setAttribute("src", "https://zentrohub.online/");
+                    if (!triedAltWisp) {
+                      triedAltWisp = true;
+                      connection.setTransport(transportUrl, [{ wisp: "wss://wisp.freewisp.org/" }])
+                        .then(function () { frame.reload(); })
+                        .catch(function () { frame.frame.setAttribute("src", "https://zentrohub.online/"); });
+                    } else {
+                      frame.frame.setAttribute("src", "https://zentrohub.online/");
+                    }
                     return;
                   }
                   if (!d.getElementById("search")) return;
