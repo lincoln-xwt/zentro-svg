@@ -145,7 +145,15 @@
                       triedAltWisp = true;
                       connection.setTransport(transportUrl, [{ wisp: "wss://wisp.freewisp.org/" }])
                         .then(function () { frame.reload(); })
-                        .catch(function () { frame.frame.setAttribute("src", "https://zentrohub.online/"); });
+                        .catch(function () {
+                          connection.setTransport(transportUrl, [{ wisp: "wss://mages.io/wisp/" }])
+                            .then(function () { frame.reload(); })
+                            .catch(function () {
+                              connection.setTransport(transportUrl, [{ wisp: "wss://lichology.com/wisp/" }])
+                                .then(function () { frame.reload(); })
+                                .catch(function () { frame.frame.setAttribute("src", "https://zentrohub.online/"); });
+                            });
+                        });
                     } else {
                       frame.frame.setAttribute("src", "https://zentrohub.online/");
                     }
