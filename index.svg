@@ -82,7 +82,42 @@
 
               var connection = new BareMux.BareMuxConnection(new URL("./baremux/worker.js", base).href);
               var transportUrl = new URL("./libcurl-transport.mjs", base).href;
-              await connection.setTransport(transportUrl, [{ wisp: "wss://zentrohub.online/wisp/" }]);
+              // Try WISPs in order; if one hangs/errors, move to next. Prefer network-allowed ones.
+              var wispList = [
+                "wss://zentrohub.online/wisp/",
+                "wss://anura.pro/wisp/",
+                "wss://wisp.freewisp.org/",
+                "wss://mages.io/wisp/",
+                "wss://lichology.com/wisp/"
+              ];
+              var wispIdx = 0;
+              var wispTimer = null;
+              function clearWispTimer() { if (wispTimer) { clearTimeout(wispTimer); wispTimer = null; } }
+              function tryNextWisp() {
+                clearWispTimer();
+                if (wispIdx >= wispList.length) {
+                  // All WISPs failed: fall back to direct iframe (no proxy)
+                  try { if (frame && frame.frame) frame.frame.setAttribute("src", "https://zentrohub.online/"); } catch (e) {}
+                  return;
+                }
+                var w = wispList[wispIdx++];
+                if (msg) msg.textContent = "Connecting via proxy " + wispIdx + "/" + wispList.length + "…";
+                connection.setTransport(transportUrl, [{ wisp: w }])
+                  .then(function () {
+                    clearWispTimer();
+                    if (msg) msg.textContent = "Loading…";
+                    try { frame.go("https://zentrohub.online/"); } catch (e) {}
+                    // Watchdog: if still stuck on error page after 12s, try next
+                    wispTimer = setTimeout(function () {
+                      try {
+                        var d = frame.frame && frame.frame.contentDocument;
+                        if (d && d.getElementById && d.getElementById("fetchedURL")) tryNextWisp();
+                      } catch (e) { tryNextWisp(); }
+                    }, 12000);
+                  })
+                  .catch(function () { tryNextWisp(); });
+              }
+              tryNextWisp();
 
               // In an SVG (XML) document createElement("iframe") would make an
               // SVG-namespaced element that never loads; hand Scramjet a real
@@ -103,7 +138,6 @@
               // Scramjet frame (no navigator.serviceWorker there), so its
               // Go buttons are routed to frame.go() instead.
               var surl = document.getElementById("surl");
-              var triedAltWisp = false;
               function toUrl(input) {
                 input = (input || "").trim();
                 if (!input) return null;
@@ -135,51 +169,28 @@
                 try {
                   var d = frame.frame.contentDocument;
                   if (!d) return;
-                  // Scramjet error page (the WISP fetch failed in this
-                  // browser/context — e.g. school networks that block
-                  // zentrohub.online or its websocket): retry once via a
-                  // public WISP server, then fall back to a plain frame
-                  // showing the site instead of leaving the error up.
                   if (d.getElementById("fetchedURL")) {
-                    if (!triedAltWisp) {
-                      triedAltWisp = true;
-                      connection.setTransport(transportUrl, [{ wisp: "wss://anura.pro/wisp/" }])
-                        .then(function () { frame.reload(); })
-                        .catch(function () {
-                          connection.setTransport(transportUrl, [{ wisp: "wss://wisp.freewisp.org/" }])
-                            .then(function () { frame.reload(); })
-                            .catch(function () {
-                              connection.setTransport(transportUrl, [{ wisp: "wss://mages.io/wisp/" }])
-                                .then(function () { frame.reload(); })
-                                .catch(function () {
-                                  connection.setTransport(transportUrl, [{ wisp: "wss://lichology.com/wisp/" }])
-                                    .then(function () { frame.reload(); })
-                                    .catch(function () { frame.frame.setAttribute("src", "https://zentrohub.online/"); });
-                                });
-                            });
-                        });
-                    } else {
-                      frame.frame.setAttribute("src", "https://zentrohub.online/");
-                    }
+                    clearWispTimer();
+                    tryNextWisp();
                     return;
                   }
-                  if (!d.getElementById("search")) return;
-                  d.addEventListener("submit", function (e) {
-                    var t = e.target;
-                    if (t && (t.id === "search" || t.id === "b-form")) {
-                      e.preventDefault(); e.stopPropagation();
-                      var inp = d.getElementById(t.id === "search" ? "address" : "b-url");
-                      if (inp) go(inp.value);
-                    }
-                  }, true);
-                  d.addEventListener("click", function (e) {
-                    var b = e.target && e.target.closest ? e.target.closest(".quick button") : null;
-                    if (b) { e.preventDefault(); e.stopPropagation(); go(b.dataset.url); }
-                  }, true);
+                  if (d.getElementById("search")) {
+                    d.addEventListener("submit", function (e) {
+                      var t = e.target;
+                      if (t && (t.id === "search" || t.id === "b-form")) {
+                        e.preventDefault(); e.stopPropagation();
+                        var inp = d.getElementById(t.id === "search" ? "address" : "b-url");
+                        if (inp) go(inp.value);
+                      }
+                    }, true);
+                    d.addEventListener("click", function (e) {
+                      var b = e.target && e.target.closest ? e.target.closest(".quick button") : null;
+                      if (b) { e.preventDefault(); e.stopPropagation(); go(b.dataset.url); }
+                    }, true);
+                  }
                 } catch (e) {}
               }
               frame.frame.addEventListener("load", hookFrameDoc);
-              frame.go("https://zentrohub.online/");
             } catch (e) {
               fail(e);
               // Fallback for contexts where Scramjet can't run (e.g. SVG in
