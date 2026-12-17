@@ -1,34 +1,41 @@
-# Zentro SVG — jsDelivr CDN links (auto-updating where noted)
+# Zentro SVG — jsDelivr (Fastly host) links (auto-updating where noted)
 # Repo: https://github.com/lincoln-xwt/zentro-svg
 
 ## Branches (auto-updating)
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@main/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@scramjet-test/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@backup-main-69fe763/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@main/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@scramjet-test/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@backup-main-69fe763/index.svg
 
 ## Latest release tag alias (auto-updating when a new tag is published)
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@latest/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@latest/index.svg
 
 ## Tags (pinned)
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.4/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.3/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.2/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.1/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.0/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.11/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.10/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.9/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.8/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.7/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.6/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.5/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.4/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.3/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.2/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.1/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.0/index.svg
 
 ## Commit SHAs (pinned, from repo history)
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@10de0919aacaa17e0f9d27523ef1787ba4568280/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@79acd62d8a480949f37eb223bdfbd6c2f699789b/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@0d5a3d5a89b4bd434829d9e908373208d549ee2e/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@8ee0e4f7f51d590b468e470f766ebac9411153d0/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@b6d6abd3b247a51dc7c669f6c70e3848e53f92aa/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@49eaad6a5088e1725d68dd6c0d2260f909e450f6/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@89747a354ba6b1e36e255f3d75bc34b4ace187a3/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@49fadb335ae1cd101e04adf4b6dc6a4146fb9175/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@dc159232495db2f4810297dd8d66efa20153cd3a/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@e34221d0303653f8ecd8cb30036b4c51d51fe9b4/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@4ad05d28eaccffcb379c22002d3968b971614434/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@85ce98a1d2e5d705137cde828a92b99c4ed021c1/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@b3add288a67574c07257b86b8ad4876bdd43ce71/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@27153a62ee42ae0857b4ca3c6b53b0acaf77b9b7/index.svg
-https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@69fe763e142ad5867fa81890a811df36a322f7de/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@10de0919aacaa17e0f9d27523ef1787ba4568280/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@79acd62d8a480949f37eb223bdfbd6c2f699789b/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@0d5a3d5a89b4bd434829d9e908373208d549ee2e/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@8ee0e4f7f51d590b468e470f766ebac9411153d0/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@b6d6abd3b247a51dc7c669f6c70e3848e53f92aa/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@49eaad6a5088e1725d68dd6c0d2260f909e450f6/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@89747a354ba6b1e36e255f3d75bc34b4ace187a3/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@49fadb335ae1cd101e04adf4b6dc6a4146fb9175/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@dc159232495db2f4810297dd8d66efa20153cd3a/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@e34221d0303653f8ecd8cb30036b4c51d51fe9b4/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@4ad05d28eaccffcb379c22002d3968b971614434/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@85ce98a1d2e5d705137cde828a92b99c4ed021c1/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@b3add288a67574c07257b86b8ad4876bdd43ce71/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@27153a62ee42ae0857b4ca3c6b53b0acaf77b9b7/index.svg
+https://fastly.jsdelivr.net/gh/lincoln-xwt/zentro-svg@69fe763e142ad5867fa81890a811df36a322f7de/index.svg
