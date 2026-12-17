@@ -103,7 +103,7 @@
               // Scramjet frame (no navigator.serviceWorker there), so its
               // Go buttons are routed to frame.go() instead.
               var surl = document.getElementById("surl");
-              var altStep = 0;
+              var triedAltWisp = false;
               function toUrl(input) {
                 input = (input || "").trim();
                 if (!input) return null;
@@ -141,19 +141,9 @@
                   // public WISP server, then fall back to a plain frame
                   // showing the site instead of leaving the error up.
                   if (d.getElementById("fetchedURL")) {
-                    if (altStep === 0) {
-                      altStep = 1;
+                    if (!triedAltWisp) {
+                      triedAltWisp = true;
                       connection.setTransport(transportUrl, [{ wisp: "wss://wisp.freewisp.org/" }])
-                        .then(function () { frame.reload(); })
-                        .catch(function () {
-                          altStep = 2;
-                          connection.setTransport(transportUrl, [{ wisp: "wss://anura.pro/wisp/" }])
-                            .then(function () { frame.reload(); })
-                            .catch(function () { frame.frame.setAttribute("src", "https://zentrohub.online/"); });
-                        });
-                    } else if (altStep === 1) {
-                      altStep = 2;
-                      connection.setTransport(transportUrl, [{ wisp: "wss://anura.pro/wisp/" }])
                         .then(function () { frame.reload(); })
                         .catch(function () { frame.frame.setAttribute("src", "https://zentrohub.online/"); });
                     } else {
