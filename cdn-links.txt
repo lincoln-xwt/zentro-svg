@@ -10,6 +10,13 @@ https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@backup-main-69fe763/index.svg
 https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@latest/index.svg
 
 ## Tags (pinned)
+https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.11/index.svg
+https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.10/index.svg
+https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.9/index.svg
+https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.8/index.svg
+https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.7/index.svg
+https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.6/index.svg
+https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.5/index.svg
 https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.4/index.svg
 https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.3/index.svg
 https://cdn.jsdelivr.net/gh/lincoln-xwt/zentro-svg@v1.0.2/index.svg
