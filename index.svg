@@ -143,15 +143,19 @@
                   if (d.getElementById("fetchedURL")) {
                     if (!triedAltWisp) {
                       triedAltWisp = true;
-                      connection.setTransport(transportUrl, [{ wisp: "wss://wisp.freewisp.org/" }])
+                      connection.setTransport(transportUrl, [{ wisp: "wss://anura.pro/wisp/" }])
                         .then(function () { frame.reload(); })
                         .catch(function () {
-                          connection.setTransport(transportUrl, [{ wisp: "wss://mages.io/wisp/" }])
+                          connection.setTransport(transportUrl, [{ wisp: "wss://wisp.freewisp.org/" }])
                             .then(function () { frame.reload(); })
                             .catch(function () {
-                              connection.setTransport(transportUrl, [{ wisp: "wss://lichology.com/wisp/" }])
+                              connection.setTransport(transportUrl, [{ wisp: "wss://mages.io/wisp/" }])
                                 .then(function () { frame.reload(); })
-                                .catch(function () { frame.frame.setAttribute("src", "https://zentrohub.online/"); });
+                                .catch(function () {
+                                  connection.setTransport(transportUrl, [{ wisp: "wss://lichology.com/wisp/" }])
+                                    .then(function () { frame.reload(); })
+                                    .catch(function () { frame.frame.setAttribute("src", "https://zentrohub.online/"); });
+                                });
                             });
                         });
                     } else {
